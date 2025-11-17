@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>美容院データ一覧</title>
+</head>
+<body>
+    <h1>美容院一覧</h1>
+
+    <!-- 並び替えボタン -->
+    <div>
+        <strong>カット料金：</strong>
+        <button id="sort-cut-asc-btn">安い順</button>
+        <button id="sort-cut-desc-btn">高い順</button>
+    </div>
+    <div>
+        <strong>カラー料金：</strong>
+        <button id="sort-color-asc-btn">安い順</button>
+        <button id="sort-color-desc-btn">高い順</button>
+    </div>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>店名</th>
+                <th>住所</th>
+                <th>カット</th>
+                <th>カラー</th>
+            </tr>
+        </thead>
+        <tbody id="shop-table"></tbody>
+    </table>
+
+    <script>
+        let shops = [];
+
+        // 表を描画する関数
+        function renderTable(data) {
+            const tbody = document.getElementById("shop-table");
+            tbody.innerHTML = ""; // 一旦空にする
+
+            data.forEach(shop => {
+                const row = `
+                    <tr>
+                        <td>${shop.name}</td>
+                        <td>${shop.address}</td>
+                        <td>${shop.cut}</td>
+                        <td>${shop.color}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // APIからデータ取得（初期表示）
+        fetch("/api/shops")
+            .then(res => res.json())
+            .then(data => {
+                shops = data;
+                // 初期はカット料金安い順に表示
+                const sorted = [...shops].sort((a, b) => a.cut - b.cut);
+                renderTable(sorted);
+            });
+
+        // 並び替えボタンイベント
+        document.getElementById("sort-cut-asc-btn").onclick = () => {
+            const sorted = [...shops].sort((a, b) => a.cut - b.cut);
+            renderTable(sorted);
+        };
+        document.getElementById("sort-cut-desc-btn").onclick = () => {
+            const sorted = [...shops].sort((a, b) => b.cut - a.cut);
+            renderTable(sorted);
+        };
+        document.getElementById("sort-color-asc-btn").onclick = () => {
+            const sorted = [...shops].sort((a, b) => a.color - b.color);
+            renderTable(sorted);
+        };
+        document.getElementById("sort-color-desc-btn").onclick = () => {
+            const sorted = [...shops].sort((a, b) => b.color - a.color);
+            renderTable(sorted);
+        };
+    </script>
+</body>
+</html>
+
+
+

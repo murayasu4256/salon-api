@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>美容院一覧</title>
+</head>
+<body>
+    <h1>美容院価格一覧</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>店名</th>
+                <th>カット</th>
+                <th>カラー</th>
+            </tr>
+        </thead>
+        <tbody id="shop-list"></tbody>
+    </table>
+
+    <script>
+        fetch("/api/shops")
+            .then(res => res.json())
+            .then(data => {
+                const tbody = document.getElementById("shop-list");
+                data.forEach(shop => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${shop.name}</td>
+                            <td>${shop.cut}</td>
+                            <td>${shop.color}</td>
+                        </tr>
+                    `;
+                });
+            });
+    </script>
+</body>
+</html>
+
